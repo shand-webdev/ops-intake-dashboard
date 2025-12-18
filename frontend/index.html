@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ops Intake Dashboard</title>
+</head>
+<body>
+  <h1>Ops Intake & Priority Dashboard</h1>
+
+  <button id="checkBackendBtn">Check Backend</button>
+
+  <p id="result"></p>
+
+  <script>
+    const button = document.getElementById('checkBackendBtn');
+    const result = document.getElementById('result');
+
+    button.addEventListener('click', async () => {
+      try {
+        const response = await fetch('http://localhost:3001/health');
+        const data = await response.json();
+        result.innerText = `Backend says: ${data.status}`;
+      } catch (error) {
+        result.innerText = 'Error connecting to backend';
+      }
+    });
+  </script>
+</body>
+</html>
